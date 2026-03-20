@@ -1,0 +1,68 @@
+{
+  "version": 3,
+  "name": "API Composition Example",
+  "port": 8080,
+  "host": ["0.0.0.0"],
+  "endpoints": [
+    {
+      "endpoint": "/user/{user_id}",
+      "backend": [
+        {
+          "url_pattern": "/user/{user_id}",
+          "host": ["http://backend-srv.default.svc.cluster.local:80"]
+        }
+      ]
+    },
+    {
+      "endpoint": "/order-history",
+      "backend": [
+        {
+          "url_pattern": "/order-history",
+          "host": ["http://backend-srv.default.svc.cluster.local:80"]
+        }
+      ]
+    },
+    {
+      "endpoint": "/composition/{user_id}",
+      "method": "GET",
+      "timeout": "2s",
+      "output_encoding": "json",
+      "backend": [
+        {
+          "url_pattern": "/user/{user_id}",
+          "method": "GET",
+          "host": ["http://backend-srv.default.svc.cluster.local:80"],
+          "extra_config": {
+            "backend/http": {
+              "return_error_details": "user_backend_error"
+            }
+          },
+          "group": "user",
+          "mapping": {
+            "user": ""
+          }
+        },
+        {
+          "url_pattern": "/order-history",
+          "method": "GET",
+          "host": ["http://backend-srv.default.svc.cluster.local:80"],
+          "extra_config": {
+            "backend/http": {
+              "return_error_details": "order_history_backend_error"
+            }
+          }
+        },
+        {
+          "url_pattern": "/recommendations",
+          "method": "GET",
+          "host": ["http://backend-srv.default.svc.cluster.local:80"],
+          "extra_config": {
+            "backend/http": {
+              "return_error_details": "recommendations_backend_error"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

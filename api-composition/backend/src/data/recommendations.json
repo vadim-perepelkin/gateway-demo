@@ -1,0 +1,13 @@
+{
+  "recommendations":
+  [
+    {
+      "id": 1,
+      "product-name": "Monitor"
+    },
+    {
+      "id": 2,
+      "product-name": "Computer"
+    }
+  ]
+}

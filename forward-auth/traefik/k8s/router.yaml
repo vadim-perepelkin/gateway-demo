@@ -1,0 +1,27 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: router
+  namespace: default
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: PathPrefix(`/login`)
+      kind: Rule
+      services:
+        - name: auth-srv
+          port: 80
+    - match: PathPrefix(`/auth`)
+      kind: Rule
+      services:
+        - name: auth-srv
+          port: 80
+    - match: PathPrefix(`/api`)
+      kind: Rule
+      services:
+        - name: backend-srv
+          port: 80
+      middlewares:
+        - name: auth-middleware
+          namespace: default

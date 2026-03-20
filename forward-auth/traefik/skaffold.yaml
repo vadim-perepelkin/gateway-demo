@@ -1,0 +1,10 @@
+apiVersion: skaffold/v4beta7
+kind: Config
+metadata:
+  name: traefik
+manifests:
+  rawYaml:
+    - k8s/middleware.yaml
+    - k8s/router.yaml
+deploy:
+  kubectl: {}
