@@ -7,8 +7,8 @@
 
 ## API composition
 1. Из директории `api-composition` выполним запуск: `skaffold run`
-2. Проверим единичные запросы к методам бэкенда: `curl http://localhost/user/1` и `curl http://localhost/order-history`
-3. Проверим вызов метода, который агрегирует ответы от нескольких сервисов: `curl http://localhost/composition/1`
+2. Проверим единичные запросы к методам бэкенда: `curl -s http://localhost/user/1 | jq .` и `curl -s http://localhost/order-history  | jq .`
+3. Проверим вызов метода, который агрегирует ответы от нескольких сервисов: `curl -s http://localhost/composition/1 | jq .`
 4. Выполним очистку: `skaffold delete`
 
 ## Установка Traefik (необходимо для запуска следующих примеров)

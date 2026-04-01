@@ -17,7 +17,7 @@ def probe():
         abort(500)
     else:
         do_staff()
-    return "I'm ok!"
+    return "I'm ok!\n"
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port='80', debug=True)
