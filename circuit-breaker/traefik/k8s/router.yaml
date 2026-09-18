@@ -7,6 +7,11 @@ spec:
   entryPoints:
     - web
   routes:
+    - match: PathPrefix(`/fail-rate`)
+      kind: Rule
+      services:
+        - name: backend-srv
+          port: 80
     - match: PathPrefix(`/probe`)
       kind: Rule
       middlewares:

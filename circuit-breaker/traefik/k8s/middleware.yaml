@@ -6,6 +6,6 @@ metadata:
 spec:
   circuitBreaker:
     expression: "ResponseCodeRatio(500, 600, 0, 600) > 0.25"  ## Разрывать цепь при получении ошибок с кодом 500 - 600 с частотой выше 25%
-    checkPeriod: 100ms     # Как часто проверять статистику
+    checkPeriod: 1s     # Как часто проверять статистику
     fallbackDuration: 5s   # Как долго держать Circuit Breaker открытым
-    recoveryDuration: 5s   # Как долго ждать перед проверкой восстановления
+    recoveryDuration: 15s   # Как долго ждать перед проверкой восстановления
