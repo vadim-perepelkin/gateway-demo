@@ -33,9 +33,10 @@
 
 ## Circuit breaker
 1. Из директории `circuit-breaker` выполним запуск: `skaffold run`
-2. Запустим нагрузочный тест `k6 run load-test.js`, в отчете кол-во неуспешных запросов (http_req_failed) должно быть порядка 5% (см. `FAIL_RATE` в `backend/k8s/deployment.yaml`)
-3. Поставим `FAIL_RATE` равным `0.35` в `backend/k8s/deployment.yaml` и перезапустим сервис: `skaffold run`
-4. Запустим нагрузочный тест `k6 run load-test.js`, должен сработать circuit breaker, и в отчете кол-во неуспешных запросов (http_req_failed) будет близко к 100%
+2. Запустим нагрузочный тест `k6 run load-test.js`, fail rate выводится на экран и показывает процент неуспешных запросов
+3. Зададим fail rate равным `10%` через вызов метода `curl http://localhost/fail-rate/0.1`, circuit breaker не сработает, т.к. fail rate меньше порогового значения `20%`
+4. Зададим fail rate равным `40%` через вызов метода `curl http://localhost/fail-rate/0.4`, circuit breaker перейдет в состояние `Open` и перестанет пропускать запросы к сервису, т.к. fail rate больше порогового значения `20%`
+5. Зададим fail rate равным `0%` через вызов метода `curl http://localhost/fail-rate/0.0`, circuit breaker перейдет в состояние `Half Open` и постепенно начнет пропускать запросы к сервису, т.к. fail rate стал меньше порогового значения `20%`
 5. Выполним очистку: `skaffold delete`
 
 ## Очистка
